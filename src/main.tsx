@@ -19,9 +19,23 @@ requestAnimationFrame(() => {
   }, { rootMargin: '0px 0px -6% 0px' });
   items.forEach((el) => io.observe(el));
 });
-// мобильное меню закрывается после выбора пункта (в том числе при переходе по якорю)
-document.addEventListener('click', (e) => {
-  document.querySelectorAll('header details[open]').forEach((d) => {
-    if (!d.contains(e.target as Node) || (e.target as Element).closest('a')) d.removeAttribute('open');
-  });
-});
+
+// движение, привязанное к прокрутке: --p от 0 (блок внизу экрана) до 1 (поднялся к верху)
+const scenes = document.querySelectorAll<HTMLElement>('[data-scroll]');
+let frame = 0;
+const update = () => {
+  frame = 0;
+  document.documentElement.style.setProperty('--hero', Math.min(1, scrollY / 600).toFixed(3));
+  for (const el of scenes) {
+    // offsetTop не зависит от transform самой сцены
+    let top = -scrollY;
+    for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+    const start = Math.min(innerHeight * 0.75, top + scrollY);
+    const p = Math.min(1, Math.max(0, (start - top) / (start - innerHeight * 0.1 || 1)));
+    el.style.setProperty('--p', p.toFixed(3));
+  }
+};
+const schedule = () => { frame ||= requestAnimationFrame(update); };
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', schedule, { passive: true });
+update();

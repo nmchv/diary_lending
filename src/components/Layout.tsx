@@ -1,4 +1,4 @@
-import { BookMarked, Menu, Moon, Sun } from 'lucide-react';
+import { BookMarked, Moon, Sun } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { contacts, site } from '../config';
 
@@ -10,34 +10,32 @@ export const nav = [
   { href: '/feedback/', label: 'Обратная связь' },
 ];
 
-function Links({ path }: { path: string }) {
-  return nav.map((n) => (
+function Links({ path, items = nav }: { path: string; items?: typeof nav }) {
+  return items.map((n) => (
     <a key={n.href} href={n.href} className="nav-link" aria-current={n.href === path ? 'page' : undefined}>{n.label}</a>
   ));
 }
+
+/** В шапке — только главное; остальные разделы доступны из подвала и с главной. */
+const headerNav = nav.slice(0, 2);
 
 export function Layout({ path, children }: { path: string; children: ReactNode }) {
   return (
     <>
       <a href="#main" className="skip-link">К содержанию</a>
       <header className="header">
-        <div className="wrap flex h-15 items-center justify-between gap-4">
-          <a href="/" className="flex min-h-11 items-center gap-3 text-[0.95rem] font-semibold">
-            <BookMarked size={22} className="text-accent" aria-hidden="true" />{site.name}
+        <div className="wrap flex h-15 items-center justify-between gap-3">
+          <a href="/" className="flex min-h-11 items-center gap-3 text-[0.95rem] font-semibold" aria-label={`${site.name}, на главную`}>
+            <BookMarked size={22} className="text-accent" aria-hidden="true" /><span className="hidden whitespace-nowrap sm:inline">{site.name}</span>
           </a>
-          <div className="flex items-center gap-3">
-            <nav className="hidden gap-7 lg:flex" aria-label="Основная навигация"><Links path={path} /></nav>
-            <a href={site.app} target="_blank" rel="noopener noreferrer" className="btn btn-small hidden sm:inline-flex">Открыть дневник</a>
+          <div className="flex items-center gap-3 sm:gap-7">
+            <nav className="flex gap-3 sm:gap-7" aria-label="Основная навигация"><Links path={path} items={headerNav} /></nav>
+            <a href={site.app} target="_blank" rel="noopener noreferrer" className="btn btn-small" aria-label="Открыть дневник">
+              <span className="sm:hidden">Дневник</span><span className="hidden sm:inline">Открыть дневник</span>
+            </a>
             <button type="button" className="icon-btn" data-theme-toggle aria-label="Сменить тему" title="Сменить тему">
               <Moon size={18} className="only-dark" aria-hidden="true" /><Sun size={18} className="only-light" aria-hidden="true" />
             </button>
-            <details className="relative lg:hidden">
-              <summary className="icon-btn" aria-label="Меню"><Menu size={18} aria-hidden="true" /></summary>
-              <nav className="menu" aria-label="Мобильная навигация">
-                <Links path={path} />
-                <a href={site.app} target="_blank" rel="noopener noreferrer" className="nav-link">Открыть дневник</a>
-              </nav>
-            </details>
           </div>
         </div>
       </header>

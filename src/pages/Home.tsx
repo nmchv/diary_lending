@@ -1,32 +1,39 @@
+import { Story } from '../components/Story';
 import { Button, Screenshot, Section } from '../components/ui';
 import { site } from '../config';
 import { categories } from '../content/features';
 
+const story = [
+  { title: 'Карточка урока', text: 'Тема, план, домашнее задание, материалы, посещаемость и оценки — в одном окне.', shot: { src: 'lesson', alt: 'Карточка урока', caption: '' } },
+  { title: 'Режим урока', text: 'План и задание на экране, подсказка, кого спросить, и быстрые оценки по ходу ответа.', shot: { src: 'present', alt: 'Режим урока', caption: '' } },
+  { title: 'Статистика', text: 'Средняя оценка, посещаемость и ученики, которым может понадобиться поддержка.', shot: { src: 'stats', alt: 'Статистика по классам', caption: '' } },
+];
+
 export default function Home() {
   return (
     <>
-      <div className="glow relative overflow-hidden pt-16 pb-20 md:pt-24">
+      <div className="glow relative overflow-x-clip pt-16 pb-20 md:pt-28">
         <div className="wrap relative">
-          <div className="max-w-3xl">
+          <div className="hero-copy mx-auto max-w-3xl text-center">
             <p className="eyebrow">Цифровой сервис для педагога</p>
-            <h1 className="h1 mt-6">Дневник<span className="block font-medium text-muted">учителя</span></h1>
-            <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+            <h1 className="h1 h1-hero mt-6">Дневник <span className="h1-accent">учителя</span></h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted md:text-xl">
               Расписание, классы, уроки, оценки, посещаемость и планирование в одном рабочем пространстве — на компьютере и телефоне.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button href={site.app}>Открыть дневник</Button>
               <Button href="/features/" variant="ghost">Что он умеет</Button>
             </div>
           </div>
-          <div className="relative mt-14 pb-10">
-            <div className="w-full md:w-[88%]">
+          <div className="hero-stage relative mt-16 pb-10" data-scroll>
+            <div className="hero-desktop mx-auto w-full md:w-[90%]">
               <Screenshot eager sizes="(max-width: 1200px) 90vw, 1050px" shot={{ src: 'home', alt: 'Главная страница «Дневника учителя» с расписанием недели', caption: '' }} />
             </div>
-            <div className="absolute right-0 bottom-0 w-[30%] max-w-60 md:w-[20%]">
+            <div className="hero-phone absolute right-0 bottom-0 w-[28%] max-w-56 md:w-[19%]">
               <Screenshot eager shot={{ src: 'm-home', alt: 'Мобильная версия с расписанием на день', caption: '', mobile: true }} />
             </div>
           </div>
-          <p className="mt-4 text-sm text-muted">На снимках — демонстрационные данные.</p>
+          <p className="mt-6 text-center text-sm text-muted">На снимках — демонстрационные данные.</p>
         </div>
       </div>
 
@@ -56,16 +63,13 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <div className="mt-12 grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]" data-reveal>
-          <Screenshot shot={{ src: 'present', alt: 'Режим урока', caption: '' }} sizes="(max-width: 1024px) 100vw, 680px" />
-          <div>
-            <h3 className="text-2xl font-semibold">Режим урока</h3>
-            <p className="mt-3 text-muted">План и домашнее задание на экране, подсказка, кого спросить, оценки, баллы и отметки о посещаемости — не открывая карточки по одной.</p>
-          </div>
-        </div>
       </Section>
 
-      <Section index="03" title="Апробация" lead="Проект проходит проверку в реальной работе. Участники пользуются дневником, отвечают на анкеты и предлагают улучшения.">
+      <Section index="03" title="Урок — от плана до итогов" lead="Три экрана, которые нужны каждый день.">
+        <Story steps={story} />
+      </Section>
+
+      <Section index="04" title="Апробация" lead="Проект проходит проверку в реальной работе. Участники пользуются дневником, отвечают на анкеты и предлагают улучшения.">
         <div className="card cta p-8 md:p-12" data-reveal>
           <h3 className="text-2xl font-semibold md:text-3xl">Присоединяйтесь к апробации</h3>
           <p className="mt-3 max-w-xl text-muted">Если вы учитель или репетитор, попробуйте дневник и расскажите, чего в нём не хватает.</p>

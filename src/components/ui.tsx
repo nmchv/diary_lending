@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode, type Ref } from 'react';
 import type { Shot } from '../content/features';
 
 export function Button({ href, children, variant = 'primary' }: { href: string; children: ReactNode; variant?: 'primary' | 'ghost' }) {
@@ -56,10 +56,16 @@ export function Screenshot({ shot, eager = false, sizes = '(max-width: 768px) 10
           alt={shot.alt} loading={eager ? 'eager' : 'lazy'} decoding="async"
         />
       </button>
-      <dialog ref={dialog} className="lightbox" aria-label={shot.alt} onClick={() => dialog.current?.close()}>
-        <img src={full} alt={shot.alt} loading="lazy" />
-        <button type="button" className="btn mt-3">Закрыть</button>
-      </dialog>
+      <Lightbox ref={dialog} shot={shot} />
     </>
+  );
+}
+
+export function Lightbox({ shot, ref }: { shot: Shot; ref: Ref<HTMLDialogElement> }) {
+  return (
+    <dialog ref={ref} className="lightbox" aria-label={shot.alt} onClick={(e) => e.currentTarget.close()}>
+      <img src={`/screens/${shot.src}.webp`} alt={shot.alt} loading="lazy" />
+      <button type="button" className="btn mt-3">Закрыть</button>
+    </dialog>
   );
 }
