@@ -38,7 +38,7 @@ export default function Download() {
             action={<Button href={site.app}>Открыть дневник</Button>} />
           {win.url && (
             <Platform ready status="Доступно" icon={<Monitor aria-hidden="true" />} title="Windows"
-              text={`Установщик, ${win.size}. Дневник ${win.version}, сборка от ${win.built}. Сама не обновляется.`}
+              text={`Установщик, ${win.size}. Это прежняя сборка: дневник ${win.version} от ${win.built}, сама не обновляется. Новая W1.0 в загрузки ещё не выложена, свежий дневник открывается в браузере.`}
               action={<a className="btn" href={win.url} download="Setup.1.0.0.exe">Скачать для Windows (.exe)<DownloadIcon size={16} aria-hidden="true" /></a>} />
           )}
           <Platform ready status="Веб-приложение" icon={<Smartphone aria-hidden="true" />} title="iPhone и iPad"
@@ -62,6 +62,7 @@ export default function Download() {
             'Войдите в аккаунт или зарегистрируйтесь.',
           ]} />
           <Steps title="Android APK" items={[
+            'Если стоит прежнее приложение, сначала сохраните резервную копию или проверьте, что всё в облаке, и удалите его: новое поверх не установится.',
             'Скачайте APK и откройте его из уведомления о загрузке или папки «Загрузки».',
             'Если Android попросит, разрешите этому браузеру или файловому менеджеру устанавливать приложения.',
             'Нажмите «Установить», затем откройте «Дневник учителя».',

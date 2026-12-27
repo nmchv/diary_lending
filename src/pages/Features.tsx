@@ -1,3 +1,4 @@
+import { versions } from '../content/versions';
 import { Check } from 'lucide-react';
 import { Gallery } from '../components/Gallery';
 import { Button, PageIntro, Section } from '../components/ui';
@@ -7,7 +8,7 @@ import { categories } from '../content/features';
 export default function Features() {
   return (
     <>
-      <PageIntro eyebrow="Версия 6.1" title="Возможности" lead="Что умеет дневник и как это пригодится в работе. Все снимки сделаны в самом приложении на демонстрационных данных.">
+      <PageIntro eyebrow={`Версия ${versions[0].v}`} title="Возможности" lead="Что умеет дневник и как это пригодится в работе. Все снимки сделаны в самом приложении на демонстрационных данных.">
         <nav className="mt-10 flex flex-wrap gap-2" aria-label="Категории">
           {categories.map((c) => <a key={c.id} href={`#${c.id}`} className="chip">{c.title}</a>)}
         </nav>

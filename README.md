@@ -24,7 +24,7 @@ npm run preview
 
 На странице `/download/` установщик Windows скачивается из релиза GitHub; кнопка iPhone/iPad открывает мобильную веб-версию, а на Android можно скачать APK или открыть сайт как PWA. На iOS сайт не может создать значок автоматически — пользователь подтверждает «На экран Домой» в Safari.
 
-APK для Android лежит в `public/downloads/teacher-diary-android.apk`; Vite публикует его по адресу `/downloads/teacher-diary-android.apk`. Сборку и подпись APK выполняет репозиторий `teacher_diary`.
+APK для Android лежит в `public/downloads/teacher-diary-android.apk`; Vite публикует его по адресу `/downloads/teacher-diary-android.apk`. Сборку и подпись APK выполняет репозиторий `teacher_diary` (`android/app/build.sh`); после этого замените файл здесь и обновите версию и размер в `src/config.ts`.
 
 ## Заполнить перед началом апробации
 - [ ] ссылки на входную, промежуточную и итоговую анкеты (`src/config.ts`)

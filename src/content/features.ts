@@ -1,4 +1,4 @@
-/** Только то, что есть в приложении (репозиторий nmchv/teacher_diary, версия 6.1). */
+/** Только то, что есть в приложении (репозиторий nmchv/teacher_diary, версия 1.0). */
 import {
   BarChart3, BookOpen, CalendarDays, Cloud, GraduationCap, Users, Wallet, Briefcase, type LucideIcon,
 } from 'lucide-react';
