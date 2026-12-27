@@ -20,7 +20,7 @@ export const downloads = {
   },
   android: {
     url: '/downloads/teacher-diary-android.apk',
-    size: '946 КБ',
+    size: '1,6 МБ',
     version: '1.0.0',
   },
 };

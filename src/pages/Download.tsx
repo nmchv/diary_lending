@@ -45,7 +45,7 @@ export default function Download() {
             text="Откройте приложение в Safari, затем добавьте его на экран «Домой». App Store не нужен; создание ярлыка нужно подтвердить в Safari."
             action={<Button href={site.mobile} variant="ghost">Открыть веб-приложение</Button>} />
           <Platform ready status="APK и веб-версия" icon={<Smartphone aria-hidden="true" />} title="Android"
-            text={`APK ${android.version}, ${android.size}. Приложение открывает мобильную веб-версию; также можно установить её как PWA без APK.`}
+            text={`APK ${android.version}, ${android.size}. Дневник встроен в приложение и обновляется вместе с новым APK; также можно установить её как PWA без APK.`}
             action={<div className="grid gap-3">
               <a className="btn" href={android.url} download="teacher-diary-android.apk">Скачать APK<DownloadIcon size={16} aria-hidden="true" /></a>
               <Button href={site.mobile} variant="ghost">Открыть веб-приложение</Button>
@@ -82,7 +82,7 @@ export default function Download() {
         <dl className="max-w-3xl divide-y divide-line border-y border-line">
           {[
             ['Веб-версия', 'Актуальный Chrome, Edge, Firefox, Яндекс Браузер или Safari с включённым JavaScript.'],
-            ['Android APK', 'Android 7.0 или новее; для полноэкранного запуска нужен Chrome.'],
+            ['Android APK', 'Android 7.0 или новее.'],
             ['Windows', 'Windows 10 или 11, 64-разрядная.'],
             ['Интернет', 'Нужен для регистрации, первого входа, синхронизации и погоды.'],
           ].map(([k, v]) => (
