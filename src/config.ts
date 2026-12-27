@@ -13,10 +13,15 @@ export const site = {
 
 export const downloads = {
   windows: {
-    url: 'https://github.com/nmchv/teacher_diary/raw/main/dist/%D0%94%D0%BD%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA%20%D1%83%D1%87%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%20Setup%201.0.0.exe',
+    url: 'https://github.com/nmchv/teacher_diary/releases/download/v1.0.0-app/Setup.1.0.0.exe',
     size: '83 МБ',
     version: '6.1',
     built: '24 декабря 2026',
+  },
+  android: {
+    url: '/downloads/teacher-diary-android.apk',
+    size: '946 КБ',
+    version: '1.0.0',
   },
 };
 

@@ -27,6 +27,7 @@ const Steps = ({ title, items }: { title: string; items: string[] }) => (
 
 export default function Download() {
   const win = downloads.windows;
+  const android = downloads.android;
   return (
     <>
       <PageIntro eyebrow="Версии приложения" title="Скачать" lead="Дневник работает в браузере без установки. Для Windows есть отдельная программа." />
@@ -38,11 +39,17 @@ export default function Download() {
           {win.url && (
             <Platform ready status="Доступно" icon={<Monitor aria-hidden="true" />} title="Windows"
               text={`Установщик, ${win.size}. Дневник ${win.version}, сборка от ${win.built}. Сама не обновляется.`}
-              action={<a className="btn" href={win.url}>Скачать .exe<DownloadIcon size={16} aria-hidden="true" /></a>} />
+              action={<a className="btn" href={win.url} download="Setup.1.0.0.exe">Скачать для Windows (.exe)<DownloadIcon size={16} aria-hidden="true" /></a>} />
           )}
-          <Platform ready status="Веб-версия" icon={<Smartphone aria-hidden="true" />} title="Android и iPhone"
-            text="Мобильная версия открывается в браузере, и её можно добавить на главный экран. Отдельного приложения в магазинах нет."
-            action={<Button href={site.mobile} variant="ghost">Открыть на телефоне</Button>} />
+          <Platform ready status="Веб-приложение" icon={<Smartphone aria-hidden="true" />} title="iPhone и iPad"
+            text="Откройте приложение в Safari, затем добавьте его на экран «Домой». App Store не нужен; создание ярлыка нужно подтвердить в Safari."
+            action={<Button href={site.mobile} variant="ghost">Открыть веб-приложение</Button>} />
+          <Platform ready status="APK и веб-версия" icon={<Smartphone aria-hidden="true" />} title="Android"
+            text={`APK ${android.version}, ${android.size}. Приложение открывает мобильную веб-версию; также можно установить её как PWA без APK.`}
+            action={<div className="grid gap-3">
+              <a className="btn" href={android.url} download="teacher-diary-android.apk">Скачать APK<DownloadIcon size={16} aria-hidden="true" /></a>
+              <Button href={site.mobile} variant="ghost">Открыть веб-приложение</Button>
+            </div>} />
           <Platform status="Нет сборки" icon={<Laptop aria-hidden="true" />} title="macOS и Linux"
             text="Отдельной программы нет. Пользуйтесь веб-версией." />
         </div>
@@ -54,15 +61,20 @@ export default function Download() {
             'Файл не имеет цифровой подписи, поэтому Windows может показать предупреждение SmartScreen. Если скачали файл по ссылке с этой страницы, нажмите «Подробнее» → «Выполнить в любом случае».',
             'Войдите в аккаунт или зарегистрируйтесь.',
           ]} />
+          <Steps title="Android APK" items={[
+            'Скачайте APK и откройте его из уведомления о загрузке или папки «Загрузки».',
+            'Если Android попросит, разрешите этому браузеру или файловому менеджеру устанавливать приложения.',
+            'Нажмите «Установить», затем откройте «Дневник учителя».',
+          ]} />
           <Steps title="Android (Chrome)" items={[
             'Откройте мобильную версию.',
             'В меню браузера выберите «Добавить на главный экран» или «Установить приложение».',
             'Запускайте дневник по значку.',
           ]} />
           <Steps title="iPhone (Safari)" items={[
-            'Откройте мобильную версию.',
-            'Нажмите «Поделиться» → «На экран „Домой“».',
-            'Запускайте дневник по значку.',
+            'Нажмите «Открыть веб-приложение» выше. Если ссылка открылась не в Safari, скопируйте её и откройте в Safari.',
+            'В Safari нажмите «Поделиться» → «На экран „Домой“». Если команды нет, найдите её в списке действий.',
+            'Нажмите «Добавить»: iOS создаст значок на главном экране после вашего подтверждения.',
           ]} />
         </div>
       </Section>
@@ -70,6 +82,7 @@ export default function Download() {
         <dl className="max-w-3xl divide-y divide-line border-y border-line">
           {[
             ['Веб-версия', 'Актуальный Chrome, Edge, Firefox, Яндекс Браузер или Safari с включённым JavaScript.'],
+            ['Android APK', 'Android 7.0 или новее; для полноэкранного запуска нужен Chrome.'],
             ['Windows', 'Windows 10 или 11, 64-разрядная.'],
             ['Интернет', 'Нужен для регистрации, первого входа, синхронизации и погоды.'],
           ].map(([k, v]) => (
