@@ -1,5 +1,5 @@
-import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { ChevronLeft, ChevronRight, Expand, Pause, Play } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Shot } from '../content/features';
 import { Lightbox } from './ui';
 
@@ -14,6 +14,25 @@ export function Gallery({ shots, label }: { shots: Shot[]; label: string }) {
   const startX = useRef<number | null>(null);
   const swiped = useRef(false);
   const many = shots.length > 1;
+  const stage = useRef<HTMLButtonElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const [zoomed, setZoomed] = useState(false);
+
+  // кому мешает движение, тот запускает видео сам
+  useEffect(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false); }, []);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    io.observe(stage.current!);
+    return () => io.disconnect();
+  }, []);
+  // играет только тот ролик, который сейчас на экране
+  useEffect(() => {
+    stage.current?.querySelectorAll('video').forEach((v) => {
+      if (playing && visible && !zoomed && v.dataset.index === String(active)) v.play().catch(() => {});
+      else v.pause();
+    });
+  }, [active, visible, playing, zoomed, seen]);
 
   const go = (i: number) => {
     const next = (i + shots.length) % shots.length;
@@ -57,23 +76,36 @@ export function Gallery({ shots, label }: { shots: Shot[]; label: string }) {
     <div className="gallery">
       <div className="stage-wrap">
         <button
-          type="button" className="stage" aria-label={`Увеличить: ${current.alt}`}
+          type="button" className="stage" ref={stage} aria-label={`Увеличить: ${current.alt}`}
           onPointerDown={(e) => { startX.current = e.clientX; swiped.current = false; }}
           onPointerUp={onUp} onPointerCancel={() => { startX.current = null; }}
-          onClick={() => { if (!swiped.current) dialog.current?.showModal(); }}
+          onClick={() => {
+            if (swiped.current) return;
+            setZoomed(true);
+            dialog.current?.showModal();
+            dialog.current?.querySelector('video')?.play().catch(() => {});
+          }}
         >
           {shots.map((s, i) => (
             <span key={s.src} className={`slide ${s.mobile ? 'slide-mobile' : ''}`} data-state={i === active ? 'active' : i < active ? 'before' : 'after'} aria-hidden={i !== active}>
-              {seen.has(i) && (
+              {seen.has(i) && s.video && (
+                <video data-index={i} src={`/video/${s.src}.mp4`} poster={`/video/${s.src}.webp`} muted loop playsInline preload="none" aria-label={s.alt} />
+              )}
+              {seen.has(i) && !s.video && (
                 <img
                   src={`/screens/${s.src}.webp`} alt={s.alt} loading="lazy" decoding="async" draggable={false}
-                  {...(s.mobile ? {} : { srcSet: `/screens/${s.src}-800.webp 800w, /screens/${s.src}.webp 1600w`, sizes: '(max-width: 1100px) 100vw, 1000px' })}
+                  {...(s.mobile ? {} : { srcSet: `/screens/${s.src}-800.webp 800w, /screens/${s.src}.webp 1600w`, sizes: '(max-width: 1024px) 100vw, 700px' })}
                 />
               )}
             </span>
           ))}
           <span className="stage-zoom" aria-hidden="true"><Expand size={16} /></span>
         </button>
+        {current.video && (
+          <button type="button" className="play-toggle" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Остановить видео' : 'Запустить видео'}>
+            {playing ? <Pause size={16} /> : <Play size={16} />}
+          </button>
+        )}
         {many && (
           <>
             <button type="button" className="arrow arrow-prev" onClick={() => go(active - 1)} aria-label="Предыдущий снимок"><ChevronLeft size={20} /></button>
@@ -89,7 +121,7 @@ export function Gallery({ shots, label }: { shots: Shot[]; label: string }) {
           ))}
         </div>
       )}
-      <Lightbox ref={dialog} shot={current} />
+      <Lightbox ref={dialog} shot={current} onClose={() => setZoomed(false)} />
     </div>
   );
 }

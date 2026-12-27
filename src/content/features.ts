@@ -3,7 +3,7 @@ import {
   BarChart3, BookOpen, CalendarDays, Cloud, GraduationCap, Users, Wallet, Briefcase, type LucideIcon,
 } from 'lucide-react';
 
-export type Shot = { src: string; alt: string; caption: string; mobile?: boolean };
+export type Shot = { src: string; alt: string; caption: string; mobile?: boolean; video?: boolean };
 export type Category = {
   id: string; title: string; icon: LucideIcon; lead: string; points: string[]; example: string; shots: Shot[];
 };
@@ -124,11 +124,12 @@ export const categories: Category[] = [
     ],
     example: 'Уберите с главной лишние блоки кнопкой «Настроить главную» и оставьте то, чем пользуетесь каждый день.',
     shots: [
+      { src: 'home', alt: 'Тёмная тема', caption: 'Тёмная' },
       { src: 'theme-light', alt: 'Светлая тема', caption: 'Светлая' },
-      { src: 'theme-korean', alt: 'Корейская тема', caption: 'Корейская' },
-      { src: 'theme-holo', alt: 'Тема «Голограмма»', caption: '«Голограмма»' },
-      { src: 'theme-cyber', alt: 'Тема «Киберпанк»', caption: '«Киберпанк»' },
-      { src: 'theme-web3', alt: 'Тема Web3', caption: 'Web3' },
+      { src: 'theme-korean', alt: 'Видео: корейская тема с падающими лепестками', caption: 'Корейская', video: true },
+      { src: 'theme-holo', alt: 'Видео: тема «Голограмма» с загрузкой, глобусом и курсором', caption: '«Голограмма»', video: true },
+      { src: 'theme-cyber', alt: 'Видео: тема «Киберпанк»', caption: '«Киберпанк»', video: true },
+      { src: 'theme-web3', alt: 'Видео: тема Web3 с переливами', caption: 'Web3', video: true },
     ],
   },
 ];

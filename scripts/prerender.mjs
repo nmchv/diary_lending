@@ -1,8 +1,16 @@
 // Готовый HTML для каждой страницы: быстрая первая отрисовка, SEO и работающие прямые ссылки на GitHub Pages.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pages, render, siteUrl } from '../dist-ssr/entry-server.js';
 
-const template = readFileSync('dist/index.html', 'utf8');
+// Для быстрой первой отрисовки стили и скрипт темы встраиваются прямо в HTML,
+// а основные шрифты подгружаются заранее.
+const fonts = readdirSync('dist/assets')
+  .filter((f) => /^manrope-(cyrillic|latin)-wght.*\.woff2$/.test(f))
+  .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
+  .join('');
+const template = readFileSync('dist/index.html', 'utf8')
+  .replace(/<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/, (_, file) => `${fonts}<style>${readFileSync(`dist/${file}`, 'utf8')}</style>`)
+  .replace('<script src="/theme.js"></script>', () => `<script>${readFileSync('dist/theme.js', 'utf8')}</script>`);
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const html = (path, head) => template.replace('<!--head-->', () => head).replace('<!--app-->', () => render(path));
 

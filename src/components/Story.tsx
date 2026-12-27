@@ -34,7 +34,7 @@ export function Story({ steps }: { steps: Step[] }) {
         <div className="story-pin">
           <div className="story-screen">
             {steps.map((s, i) => (
-              <img key={s.shot.src} src={`/screens/${s.shot.src}.webp`} alt={s.shot.alt} width={1600} height={1000} loading="lazy" data-active={i === active} aria-hidden={i !== active} />
+              <img key={s.shot.src} src={`/screens/${s.shot.src}.webp`} srcSet={`/screens/${s.shot.src}-800.webp 800w, /screens/${s.shot.src}.webp 1600w`} sizes="700px" alt={s.shot.alt} width={1600} height={1000} loading="lazy" data-active={i === active} aria-hidden={i !== active} />
             ))}
           </div>
         </div>

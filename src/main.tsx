@@ -22,10 +22,11 @@ requestAnimationFrame(() => {
 
 // движение, привязанное к прокрутке: --p от 0 (блок внизу экрана) до 1 (поднялся к верху)
 const scenes = document.querySelectorAll<HTMLElement>('[data-scroll]');
+const copy = document.querySelector<HTMLElement>('.hero-copy');
 let frame = 0;
 const update = () => {
   frame = 0;
-  document.documentElement.style.setProperty('--hero', Math.min(1, scrollY / 600).toFixed(3));
+  copy?.style.setProperty('--hero', Math.min(1, scrollY / 600).toFixed(3));
   for (const el of scenes) {
     // offsetTop не зависит от transform самой сцены
     let top = -scrollY;

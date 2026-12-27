@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { useRef, type ReactNode, type Ref } from 'react';
 import type { Shot } from '../content/features';
 
@@ -50,10 +50,12 @@ export function Screenshot({ shot, eager = false, sizes = '(max-width: 768px) 10
       <button type="button" className="shot" onClick={() => dialog.current?.showModal()} aria-label={`Увеличить: ${shot.alt}`}>
         <img
           src={full}
-          {...(shot.mobile ? { width: 780, height: 1688 } : {
+          {...(shot.mobile ? {
+            width: 780, height: 1688, srcSet: `/screens/${shot.src}-390.webp 390w, ${full} 780w`, sizes: '(max-width: 768px) 30vw, 180px',
+          } : {
             width: 1600, height: 1000, srcSet: `/screens/${shot.src}-800.webp 800w, ${full} 1600w`, sizes,
           })}
-          alt={shot.alt} loading={eager ? 'eager' : 'lazy'} decoding="async"
+          alt={shot.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={eager && !shot.mobile ? 'high' : undefined}
         />
       </button>
       <Lightbox ref={dialog} shot={shot} />
@@ -61,11 +63,20 @@ export function Screenshot({ shot, eager = false, sizes = '(max-width: 768px) 10
   );
 }
 
-export function Lightbox({ shot, ref }: { shot: Shot; ref: Ref<HTMLDialogElement> }) {
+export function Lightbox({ shot, ref, onClose }: { shot: Shot; ref: Ref<HTMLDialogElement>; onClose?: () => void }) {
   return (
-    <dialog ref={ref} className="lightbox" aria-label={shot.alt} onClick={(e) => e.currentTarget.close()}>
-      <img src={`/screens/${shot.src}.webp`} alt={shot.alt} loading="lazy" />
-      <button type="button" className="btn mt-3">Закрыть</button>
+    <dialog
+      ref={ref} className="lightbox" aria-label={shot.alt}
+      // щелчок мимо видео или по картинке закрывает
+      onClick={(e) => { if (!(e.target instanceof HTMLVideoElement)) e.currentTarget.close(); }}
+      onClose={(e) => { e.currentTarget.querySelector('video')?.pause(); onClose?.(); }}
+    >
+      <div className="lightbox-box">
+        <button type="button" className="lightbox-close" aria-label="Закрыть"><X size={22} aria-hidden="true" /></button>
+        {shot.video
+          ? <video key={shot.src} src={`/video/${shot.src}.mp4`} poster={`/video/${shot.src}.webp`} muted loop playsInline controls preload="none" />
+          : <img src={`/screens/${shot.src}.webp`} alt={shot.alt} loading="lazy" />}
+      </div>
     </dialog>
   );
 }

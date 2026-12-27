@@ -25,9 +25,9 @@ export default function Home() {
               <Button href="/features/" variant="ghost">Что он умеет</Button>
             </div>
           </div>
-          <div className="hero-stage relative mt-16 pb-10" data-scroll>
+          <div className="hero-stage relative mx-auto mt-14 max-w-4xl pb-10" data-scroll>
             <div className="hero-desktop mx-auto w-full md:w-[90%]">
-              <Screenshot eager sizes="(max-width: 1200px) 90vw, 1050px" shot={{ src: 'home', alt: 'Главная страница «Дневника учителя» с расписанием недели', caption: '' }} />
+              <Screenshot eager sizes="(max-width: 900px) 90vw, 800px" shot={{ src: 'home', alt: 'Главная страница «Дневника учителя» с расписанием недели', caption: '' }} />
             </div>
             <div className="hero-phone absolute right-0 bottom-0 w-[28%] max-w-56 md:w-[19%]">
               <Screenshot eager shot={{ src: 'm-home', alt: 'Мобильная версия с расписанием на день', caption: '', mobile: true }} />

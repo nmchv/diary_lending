@@ -9,8 +9,39 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script src="/theme.js"></script>
     <script>document.documentElement.classList.add('js');</script>
+    <style>
+      #loader { display: none; }
+      html.loading #loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 18px; background: #08090b; color: #969eab; font: 600 14px system-ui, sans-serif; transition: opacity .35s; animation: loader-off 0s 5s forwards; }
+      html[data-theme='light'].loading #loader { background: #f5f7fa; color: #566070; }
+      #loader i { width: 46px; height: 46px; border: 3px solid rgb(91 141 239 / .2); border-top-color: #5b8def; border-radius: 50%; animation: loader-spin .8s linear infinite; }
+      html.loaded #loader { opacity: 0; pointer-events: none; }
+      /* анимации первого экрана начинаются, когда загрузка ушла */
+      html.loading:not(.loaded) .hero-copy > *, html.loading:not(.loaded) .h1-accent { animation-play-state: paused; }
+      @keyframes loader-spin { to { transform: rotate(360deg); } }
+      @keyframes loader-off { to { visibility: hidden; } }
+    </style>
+    <script>
+      /* Экран загрузки — при первом открытии сайта во вкладке; при переходах между страницами не мешает. */
+      (function () {
+        var root = document.documentElement;
+        try { if (sessionStorage.getItem('diary-seen')) return; sessionStorage.setItem('diary-seen', '1'); } catch (e) {}
+        root.classList.add('loading');
+        var start = Date.now();
+        document.addEventListener('DOMContentLoaded', function () {
+          var hero = document.querySelector('img[fetchpriority="high"]');
+          var ready = Promise.all([document.fonts && document.fonts.ready, hero && hero.decode().catch(function () {})]);
+          Promise.race([ready, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () {
+            setTimeout(function () {
+              root.classList.add('loaded');
+              setTimeout(function () { root.classList.remove('loading', 'loaded'); }, 400);
+            }, Math.max(0, 500 - (Date.now() - start)));
+          });
+        });
+      })();
+    </script>
   </head>
   <body>
+    <div id="loader" role="status"><i></i>Дневник учителя</div>
     <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

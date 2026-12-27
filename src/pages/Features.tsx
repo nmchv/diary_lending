@@ -13,28 +13,29 @@ export default function Features() {
         </nav>
       </PageIntro>
       {categories.map((c, i) => (
-        <Section key={c.id} id={c.id} index={String(i + 1).padStart(2, '0')} title={c.title} lead={c.lead}>
-          <div data-reveal="zoom"><Gallery shots={c.shots} label={c.title} /></div>
-          <div className="mx-auto mt-12 grid max-w-5xl gap-8 md:grid-cols-[1.4fr_1fr]">
-            <ul className="space-y-3">
-              {c.points.map((p, n) => (
-                <li key={p} className="flex gap-3" data-reveal style={{ transitionDelay: `${n * 60}ms` }}>
-                  <Check size={18} className="mt-1 shrink-0 text-accent" aria-hidden="true" />{p}
-                </li>
-              ))}
-            </ul>
-            <aside className="card self-start p-6" data-reveal>
-              <p className="text-sm tracking-wider text-accent uppercase">Пример</p>
-              <p className="mt-3 text-muted">{c.example}</p>
-            </aside>
-          </div>
-          {c.id === 'data' && (
-            <div className="card mt-8 p-6 text-muted" data-reveal>
-              <h3 className="text-lg font-semibold text-text">Где хранятся данные</h3>
-              <p className="mt-2">Записи лежат в браузере на вашем устройстве и копируются в облако (Supabase) под вашим аккаунтом. Другие пользователи их не видят, но администратор сервиса может просматривать и выгружать данные аккаунтов.</p>
+        <section key={c.id} id={c.id} className="border-t border-line py-14 md:py-20">
+          <div className="wrap feature">
+            <div className="feature-head" data-reveal>
+              <span className="mb-3 block text-sm tracking-[0.14em] text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <h2 className="text-3xl font-semibold tracking-tight">{c.title}</h2>
+              <p className="mt-3 text-muted">{c.lead}</p>
             </div>
-          )}
-        </Section>
+            <div className="feature-media" data-reveal="zoom"><Gallery shots={c.shots} label={c.title} /></div>
+            <div className="feature-text" data-reveal>
+              <ul className="space-y-2.5 text-[0.95rem]">
+                {c.points.map((p) => (
+                  <li key={p} className="flex gap-3"><Check size={17} className="mt-1 shrink-0 text-accent" aria-hidden="true" />{p}</li>
+                ))}
+              </ul>
+              <p className="mt-6 border-l-2 border-accent pl-4 text-sm text-muted"><b className="text-text">Пример.</b> {c.example}</p>
+              {c.id === 'data' && (
+                <p className="mt-4 border-l-2 border-line pl-4 text-sm text-muted">
+                  <b className="text-text">Где хранятся данные.</b> Записи лежат в браузере на вашем устройстве и копируются в облако (Supabase) под вашим аккаунтом. Другие пользователи их не видят, но администратор сервиса может просматривать и выгружать данные аккаунтов.
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
       ))}
       <Section title="Попробуйте сами">
         <Button href={site.app}>Открыть дневник</Button>
