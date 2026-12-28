@@ -3,7 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 import type { Shot } from '../content/features';
 import { Lightbox } from './ui';
 
-/** Скриншоты по одному: вкладки, стрелки, свайп, клавиатура. */
+/** Сколько секунд держится снимок и ролик. */
+const SECONDS = { image: 6, video: 10 };
+
+/** Скриншоты по одному: листаются сами по таймеру-полоске, есть вкладки, стрелки, свайп и клавиатура. */
 export function Gallery({ shots, label }: { shots: Shot[]; label: string }) {
   const [active, setActive] = useState(0);
   // картинку загружаем, только когда до неё дошли (и соседнюю — заранее)
@@ -18,8 +21,12 @@ export function Gallery({ shots, label }: { shots: Shot[]; label: string }) {
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [zoomed, setZoomed] = useState(false);
+  // пока на альбом наведена мышь или в нём фокус с клавиатуры, таймер стоит
+  const [hover, setHover] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const running = playing && visible && !zoomed && !hover && !focused;
 
-  // кому мешает движение, тот запускает видео сам
+  // кому мешает движение, тот запускает видео и пролистывание сам
   useEffect(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false); }, []);
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
@@ -73,7 +80,13 @@ export function Gallery({ shots, label }: { shots: Shot[]; label: string }) {
 
   const current = shots[active];
   return (
-    <div className="gallery">
+    <div
+      className="gallery"
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(true); }}
+      onPointerLeave={() => setHover(false)}
+      onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
+    >
       <div className="stage-wrap">
         <button
           type="button" className="stage" ref={stage} aria-label={`Увеличить: ${current.alt}`}
@@ -101,8 +114,8 @@ export function Gallery({ shots, label }: { shots: Shot[]; label: string }) {
           ))}
           <span className="stage-zoom" aria-hidden="true"><Expand size={16} /></span>
         </button>
-        {current.video && (
-          <button type="button" className="play-toggle" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Остановить видео' : 'Запустить видео'}>
+        {(many || current.video) && (
+          <button type="button" className="play-toggle" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Остановить показ' : 'Запустить показ'}>
             {playing ? <Pause size={16} /> : <Play size={16} />}
           </button>
         )}
@@ -113,6 +126,15 @@ export function Gallery({ shots, label }: { shots: Shot[]; label: string }) {
           </>
         )}
       </div>
+      {many && (
+        // полоска заполняется и по окончании переключает снимок; key запускает её заново
+        <div className="timer" aria-hidden="true">
+          <span
+            key={active} onAnimationEnd={() => go(active + 1)}
+            style={{ animationDuration: `${current.video ? SECONDS.video : SECONDS.image}s`, animationPlayState: running ? 'running' : 'paused' }}
+          />
+        </div>
+      )}
       {many && (
         <div className="tabs" ref={tabs} role="tablist" aria-label={label} onKeyDown={onKey}>
           <span className="tab-pill" ref={pill} aria-hidden="true" />
