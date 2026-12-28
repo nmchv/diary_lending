@@ -8,7 +8,7 @@ import { categories } from '../content/features';
 export default function Features() {
   return (
     <>
-      <PageIntro eyebrow={`Версия ${versions[0].v}`} title="Возможности" lead="Что умеет дневник и как это пригодится в работе. Все снимки сделаны в самом приложении на демонстрационных данных.">
+      <PageIntro eyebrow={`Версия ${versions[0].v}`} title="Возможности" lead="Чуть более подробно о том, что умеет дневник и как это пригодится в работе. Все снимки сделаны в самом приложении на демонстрационных данных.">
         <nav className="mt-10 flex flex-wrap gap-2" aria-label="Категории">
           {categories.map((c) => <a key={c.id} href={`#${c.id}`} className="chip">{c.title}</a>)}
         </nav>
@@ -31,7 +31,7 @@ export default function Features() {
               <p className="mt-6 border-l-2 border-accent pl-4 text-sm text-muted"><b className="text-text">Пример.</b> {c.example}</p>
               {c.id === 'data' && (
                 <p className="mt-4 border-l-2 border-line pl-4 text-sm text-muted">
-                  <b className="text-text">Где хранятся данные.</b> Записи лежат в браузере на вашем устройстве и копируются в облако (Supabase) под вашим аккаунтом. Другие пользователи их не видят, но администратор сервиса может просматривать и выгружать данные аккаунтов.
+                  <b className="text-text">Где хранятся данные.</b> Записи лежат в браузере на вашем устройстве и копируются в облако под вашим аккаунтом для синхронизации и сохранения. Другие пользователи их не видят.
                 </p>
               )}
             </div>
