@@ -1,6 +1,7 @@
 import { Apple, Download as DownloadIcon, Globe, Monitor, Smartphone, ArrowDown, BookMarked, type LucideIcon } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
-import { Button, PageIntro, Screenshot, Section } from '../components/ui';
+import { Gallery } from '../components/Gallery';
+import { Button, PageIntro, Section } from '../components/ui';
 import { downloads, site } from '../config';
 import type { Shot } from '../content/features';
 import { versions } from '../content/versions';
@@ -8,7 +9,7 @@ import { versions } from '../content/versions';
 const { windows: win, android } = downloads;
 
 type Platform = {
-  id: string; icon: LucideIcon; kind: string; title: string; short: string; lead: string;
+  id: string; icon: LucideIcon; title: string; short: string; lead: string;
   requirements: [string, string][]; action: ReactNode; steps: { title: string; items: string[] }[]; shots: Shot[]; note: string;
 };
 
@@ -19,8 +20,8 @@ const phoneShots = [phone('m-home', 'Расписание на день'), phone
 /** Порядок здесь — это порядок и на схеме, и на странице. */
 const allPlatforms: Platform[] = [
   {
-    id: 'online', icon: Globe, kind: 'В браузере', title: 'Онлайн-версия', short: 'Открывается сразу, без установки',
-    lead: 'Дневник работает прямо на сайте: войдите в аккаунт с любого компьютера. Здесь всегда самая новая версия. Подходит и для macOS и Linux.',
+    id: 'online', icon: Globe, title: 'Онлайн-версия', short: 'Открывается сразу, без установки',
+    lead: 'Дневник работает прямо на сайте: войдите в аккаунт с любого компьютера. Здесь всегда самая новая версия. Подходит и для Linux.',
     requirements: [
       ['Браузер', 'Актуальный Chrome, Edge, Firefox, Яндекс Браузер или Safari с включённым JavaScript.'],
       ['Интернет', 'Нужен для регистрации, первого входа, синхронизации и погоды.'],
@@ -30,12 +31,12 @@ const allPlatforms: Platform[] = [
       <p className="text-sm text-muted">Адрес сайта: <a className="link" href={site.app} target="_blank" rel="noopener noreferrer">{site.app.replace('https://', '')}</a></p>
     </>,
     steps: [],
-    shots: [desktop('home', 'Главная и расписание'), desktop('stats', 'Статистика по классам')],
+    shots: [desktop('home', 'Расписание'), desktop('lesson', 'Урок'), desktop('grades', 'Оценки'), desktop('stats', 'Статистика')],
     note: 'Снимки веб-версии.',
   },
   {
-    id: 'windows', icon: Monitor, kind: 'Программа', title: 'Windows', short: 'Отдельное приложение для компьютера',
-    lead: `Отдельная программа для компьютера, установщик ${win.size}. Это прежняя сборка: дневник ${win.version} от ${win.built}, сама не обновляется. Новая W1.0 в загрузки ещё не выложена, свежий дневник открывается в браузере.`,
+    id: 'windows', icon: Monitor, title: 'Windows', short: 'Для компьютера',
+    lead: `Дневник для компьютера, установщик ${win.size}. Это прежняя сборка: дневник ${win.version} от ${win.built}, сама не обновляется. Новая W1.0 в загрузки ещё не выложена, свежий дневник открывается в браузере.`,
     requirements: [
       ['Система', 'Windows 10 или 11, 64-разрядная.'],
       ['Интернет', 'Нужен для регистрации, первого входа, синхронизации и погоды.'],
@@ -46,11 +47,11 @@ const allPlatforms: Platform[] = [
       'Файл не имеет цифровой подписи, поэтому Windows может показать предупреждение SmartScreen. Если скачали файл по ссылке с этой страницы, нажмите «Подробнее» → «Выполнить в любом случае».',
       'Войдите в аккаунт или зарегистрируйтесь.',
     ] }],
-    shots: [desktop('planning', 'Планирование по программе'), desktop('students', 'Список учеников')],
+    shots: [desktop('planning', 'Планирование'), desktop('students', 'Ученики'), desktop('reports', 'Отчёты')],
     note: 'Снимки интерфейса дневника из веб-версии; в прежней сборке для Windows он может отличаться.',
   },
   {
-    id: 'android', icon: Smartphone, kind: 'Приложение', title: 'Android', short: 'APK для телефона и планшета',
+    id: 'android', icon: Smartphone, title: 'Android', short: 'Для телефона и планшета',
     lead: `Приложение ${android.version}, ${android.size}. Дневник встроен в него и обновляется вместе с новым APK. Без APK можно установить веб-приложение из Chrome.`,
     requirements: [
       ['Система', 'Android 7.0 или новее.'],
@@ -77,54 +78,60 @@ const allPlatforms: Platform[] = [
     note: 'Снимки мобильной версии.',
   },
   {
-    id: 'apple', icon: Apple, kind: 'Веб-приложение', title: 'iPhone и iPad', short: 'Значок на экране «Домой», без App Store',
-    lead: 'Веб-приложение для устройств Apple: откройте его в Safari и добавьте на экран «Домой». App Store не нужен. На Mac пользуйтесь онлайн-версией.',
+    id: 'apple', icon: Apple, title: 'Apple', short: 'iPhone, iPad и Mac',
+    lead: 'Одно веб-приложение для iOS, iPadOS и macOS: откройте его в Safari и добавьте значок на устройство. App Store не нужен.',
     requirements: [
-      ['Устройство', 'iPhone или iPad с актуальной версией Safari и включённым JavaScript.'],
+      ['Устройство', 'iPhone, iPad или Mac с актуальной версией Safari. Для значка в Dock на Mac нужна macOS Sonoma 14 или новее.'],
       ['Интернет', 'Нужен для регистрации, первого входа, синхронизации и погоды.'],
     ],
-    action: <Button href={site.mobile}>Открыть веб-приложение</Button>,
+    // сайт дневника сам открывает мобильный вид на телефоне и полный на iPad и Mac
+    action: <Button href={site.app}>Открыть веб-приложение</Button>,
     steps: [{ title: 'Как установить', items: [
       'Нажмите «Открыть веб-приложение». Если ссылка открылась не в Safari, скопируйте её и откройте в Safari.',
-      'В Safari нажмите «Поделиться» → «На экран „Домой“». Если команды нет, найдите её в списке действий.',
-      'Нажмите «Добавить»: iOS создаст значок на главном экране после вашего подтверждения.',
+      'На iPhone и iPad нажмите «Поделиться» → «На экран „Домой“» → «Добавить».',
+      'На Mac выберите в меню Safari «Файл» → «Добавить в Dock».',
     ] }],
-    shots: phoneShots,
-    note: 'Снимки мобильной версии.',
+    shots: [...phoneShots, desktop('home', 'На iPad и Mac')],
+    note: 'Снимки мобильной и веб-версии.',
   },
 ];
 
 /** Без ссылки на установщик Windows не показывается. */
 const platforms = allPlatforms.filter((p) => p.id !== 'windows' || win.url);
 
-/** Схема вариантов доступа: каждый блок ведёт к своей платформе ниже. */
+function MapNode({ p, className = '' }: { p: Platform; className?: string }) {
+  const Icon = p.icon;
+  return (
+    <a className={`card card-link map-node ${className}`} href={`#${p.id}`}>
+      <span className="flex items-center justify-between gap-3"><Icon size={24} className="text-accent" aria-hidden="true" /><ArrowDown size={16} className="text-muted" aria-hidden="true" /></span>
+      <span className="mt-4 block text-lg font-semibold">{p.title}</span>
+      <span className="mt-2 block text-sm text-muted">{p.short}</span>
+    </a>
+  );
+}
+
+/** Схема вариантов доступа: онлайн-версия отдельно, устройства группой; каждый блок ведёт вниз к своему разделу. */
 function AccessMap() {
+  const [online, ...devices] = platforms;
   return (
     <nav className="wrap pb-16 md:pb-24" aria-label="Варианты доступа к дневнику">
-      <div className="map">
-        <p className="map-root"><BookMarked size={20} className="text-accent" aria-hidden="true" />{site.name}</p>
-        <ul className="map-nodes" style={{ '--cols': platforms.length } as CSSProperties}>
-          {platforms.map(({ id, icon: Icon, kind, title, short }) => (
-            <li key={id}>
-              <a className="card card-link map-node" href={`#${id}`}>
-                <span className="flex items-center justify-between gap-3"><Icon size={24} className="text-accent" aria-hidden="true" /><ArrowDown size={16} className="text-muted" aria-hidden="true" /></span>
-                <span className="mt-4 block text-xs tracking-[0.14em] text-muted uppercase">{kind}</span>
-                <span className="mt-1 block text-lg font-semibold">{title}</span>
-                <span className="mt-2 block text-sm text-muted">{short}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <p className="map-root"><BookMarked size={20} className="text-accent" aria-hidden="true" />{site.name}</p>
+      <ul className="map-nodes">
+        <li><MapNode p={online} className="map-online" /></li>
+        <li>
+          <ul className="map-group" style={{ '--cols': devices.length } as CSSProperties}>
+            {devices.map((p) => <li key={p.id}><MapNode p={p} /></li>)}
+          </ul>
+        </li>
+      </ul>
     </nav>
   );
 }
 
 function PlatformSection({ p, index }: { p: Platform; index: number }) {
-  const mobile = p.shots[0].mobile;
   return (
-    <Section id={p.id} index={`0${index + 1} · ${p.kind}`} title={p.title} lead={p.lead}>
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
+    <Section id={p.id} index={`0${index + 1}`} title={p.title} lead={p.lead}>
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
         <div data-reveal>
           <div className="flex flex-wrap items-center gap-3">{p.action}</div>
           <h3 className="mt-8 text-lg font-semibold">Системные требования</h3>
@@ -140,15 +147,8 @@ function PlatformSection({ p, index }: { p: Platform; index: number }) {
             </details>
           ))}
         </div>
-        <div data-reveal>
-          <div className={mobile ? 'mx-auto grid max-w-md grid-cols-2 gap-4' : 'grid gap-5'}>
-            {p.shots.map((shot) => (
-              <figure key={shot.src}>
-                <Screenshot shot={shot} sizes="(max-width: 1024px) 90vw, 640px" />
-                <figcaption className="mt-2 text-center text-sm text-muted">{shot.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+        <div className="min-w-0" data-reveal>
+          <Gallery shots={p.shots} label={`Снимки: ${p.title}`} />
           <p className="mt-4 text-center text-xs text-muted">{p.note} Данные демонстрационные.</p>
         </div>
       </div>
