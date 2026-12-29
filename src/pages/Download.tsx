@@ -36,12 +36,12 @@ const allPlatforms: Platform[] = [
   },
   {
     id: 'windows', icon: Monitor, title: 'Windows', short: 'Для компьютера',
-    lead: `Дневник для компьютера, установщик ${win.size}. Это прежняя сборка: дневник ${win.version} от ${win.built}, сама не обновляется. Новая W1.0 в загрузки ещё не выложена, свежий дневник открывается в браузере.`,
+    lead: `Дневник для компьютера, установщик ${win.size}. Версия ${win.version} от ${win.built}. Приложение открывает актуальный дневник и обновляется вместе с сайтом.`,
     requirements: [
       ['Система', 'Windows 10 или 11, 64-разрядная.'],
       ['Интернет', 'Нужен для регистрации, первого входа, синхронизации и погоды.'],
     ],
-    action: <a className="btn" href={win.url} download="Setup.1.0.0.exe">Скачать для Windows (.exe)<DownloadIcon size={16} aria-hidden="true" /></a>,
+    action: <a className="btn" href={win.url} download="TeacherDiary-Setup-W1.1.exe">Скачать для Windows (.exe)<DownloadIcon size={16} aria-hidden="true" /></a>,
     steps: [{ title: 'Как установить', items: [
       'Скачайте установщик и запустите его.',
       'Файл не имеет цифровой подписи, поэтому Windows может показать предупреждение SmartScreen. Если скачали файл по ссылке с этой страницы, нажмите «Подробнее» → «Выполнить в любом случае».',

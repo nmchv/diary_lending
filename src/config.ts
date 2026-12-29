@@ -12,12 +12,12 @@ export const site = {
 };
 
 export const downloads = {
-  // Установщик берётся из релиза GitHub v1.0.0-app: это прежняя сборка. Когда выложите W1.0, замените адрес, версию и дату.
+  // Установщик берётся из релиза GitHub apps-v<версия> репозитория teacher_diary.
   windows: {
-    url: 'https://github.com/nmchv/teacher_diary/releases/download/v1.0.0-app/Setup.1.0.0.exe',
-    size: '83 МБ',
-    version: '6.1',
-    built: '24 декабря 2026',
+    url: 'https://github.com/nmchv/teacher_diary/releases/download/apps-v1.1/TeacherDiary-Setup-W1.1.exe',
+    size: '82 МБ',
+    version: 'W1.1',
+    built: '29 декабря 2026',
   },
   android: {
     url: '/downloads/teacher-diary-android.apk',
