@@ -99,10 +99,10 @@ const allPlatforms: Platform[] = [
 /** Без ссылки на установщик Windows не показывается. */
 const platforms = allPlatforms.filter((p) => p.id !== 'windows' || win.url);
 
-function MapNode({ p, className = '' }: { p: Platform; className?: string }) {
+function MapNode({ p }: { p: Platform }) {
   const Icon = p.icon;
   return (
-    <a className={`card card-link map-node ${className}`} href={`#${p.id}`}>
+    <a className="card card-link map-node" href={`#${p.id}`}>
       <span className="flex items-center justify-between gap-3"><Icon size={24} className="text-accent" aria-hidden="true" /><ArrowDown size={16} className="text-muted" aria-hidden="true" /></span>
       <span className="mt-4 block text-lg font-semibold">{p.title}</span>
       <span className="mt-2 block text-sm text-muted">{p.short}</span>
@@ -110,19 +110,20 @@ function MapNode({ p, className = '' }: { p: Platform; className?: string }) {
   );
 }
 
-/** Схема вариантов доступа: онлайн-версия отдельно, устройства группой; каждый блок ведёт вниз к своему разделу. */
+/** Схема вариантов доступа: онлайн-версия отдельной полосой, под ней дерево устройств; каждый блок ведёт вниз к своему разделу. */
 function AccessMap() {
   const [online, ...devices] = platforms;
+  const OnlineIcon = online.icon;
   return (
     <nav className="wrap pb-16 md:pb-24" aria-label="Варианты доступа к дневнику">
-      <p className="map-root"><BookMarked size={20} className="text-accent" aria-hidden="true" />{site.name}</p>
-      <ul className="map-nodes">
-        <li><MapNode p={online} className="map-online" /></li>
-        <li>
-          <ul className="map-group" style={{ '--cols': devices.length } as CSSProperties}>
-            {devices.map((p) => <li key={p.id}><MapNode p={p} /></li>)}
-          </ul>
-        </li>
+      <a className="card card-link map-online" href={`#${online.id}`}>
+        <OnlineIcon size={28} className="shrink-0 text-accent" aria-hidden="true" />
+        <span className="min-w-0 flex-1"><span className="block text-lg font-semibold">{online.title}</span><span className="block text-sm text-muted">{online.short}</span></span>
+        <ArrowDown size={16} className="shrink-0 text-muted" aria-hidden="true" />
+      </a>
+      <p className="map-root"><BookMarked size={20} className="text-accent" aria-hidden="true" />Для вашего устройства</p>
+      <ul className="map-nodes" style={{ '--cols': devices.length } as CSSProperties}>
+        {devices.map((p) => <li key={p.id}><MapNode p={p} /></li>)}
       </ul>
     </nav>
   );
