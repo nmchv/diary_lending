@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo-check": "node scripts/seo-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^6.0.0",
