@@ -14,11 +14,12 @@ const template = readFileSync('dist/index.html', 'utf8')
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const html = (path, head) => template.replace('<!--head-->', () => head).replace('<!--app-->', () => render(path));
 
-for (const { path, title, description } of pages) {
+for (const { path, title, description, keywords } of pages) {
   const url = siteUrl + path;
   const head = [
     `<title>${attr(title)}</title>`,
     `<meta name="description" content="${attr(description)}" />`,
+    `<meta name="keywords" content="${attr(keywords)}" />`,
     `<link rel="canonical" href="${url}" />`,
     '<meta property="og:type" content="website" />',
     '<meta property="og:locale" content="ru_RU" />',
